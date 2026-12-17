@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Rancangan Daftar Buku</title>
+</head>
+<body>
+
+    <h1>Rancangan Daftar Buku</h1>
+
+    <p>Masuk sebagai Pembaca Uji (pembaca)</p>
+
+    <button type="button">Keluar</button>
+
+    <br><br>
+
+    <form>
+        <label for="cari">Cari judul</label>
+        <input
+            type="text"
+            id="cari"
+            name="cari"
+            value="Laravel"
+        >
+
+        <br><br>
+
+        <label for="kategori">Kategori</label>
+        <select id="kategori" name="kategori">
+            <option value="">Semua</option>
+            <option value="pemrograman">Pemrograman</option>
+        </select>
+
+        <br><br>
+
+        <button type="button">Terapkan</button>
+    </form>
+
+    <br>
+
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Kode</th>
+                <th>Judul</th>
+                <th>Kategori</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>BK002</td>
+                <td>Belajar Laravel</td>
+                <td>Pemrograman</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

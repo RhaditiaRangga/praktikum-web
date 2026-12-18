@@ -20,6 +20,29 @@
     <button type="submit">Keluar</button>
 </form>
 
+<form method="GET" action="{{ route('buku.index') }}">
+    <p>
+        Cari judul
+        <input type="text" name="cari" value="{{ $cari }}">
+    </p>
+
+    <p>
+        Kategori
+        <select name="kategori_id">
+            <option value="">Semua</option>
+
+            @foreach ($kategoris as $kategori)
+                <option value="{{ $kategori->id }}"
+                    @selected((string)$kategoriId === (string)$kategori->id)>
+                    {{ $kategori->nama }}
+                </option>
+            @endforeach
+        </select>
+    </p>
+
+    <button type="submit">Terapkan</button>
+</form>
+
 @can('kelola-buku')
     <p>
         <a href="{{ route('buku.create') }}">
@@ -43,7 +66,7 @@
         @endcan
     </tr>
 
-    @foreach ($bukus as $buku)
+    @forelse ($bukus as $buku)
         <tr>
             <td>{{ $buku->kode }}</td>
             <td>{{ $buku->judul }}</td>
@@ -65,7 +88,13 @@
                 </td>
             @endcan
         </tr>
-    @endforeach
+    @empty
+        <tr>
+            <td colspan="{{ auth()->user()->can('kelola-buku') ? 4 : 3 }}">
+                Buku tidak ditemukan.
+            </td>
+        </tr>
+    @endforelse
 </table>
 
 </body>

@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -16,16 +17,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/buku', [BukuController::class, 'index'])
         ->name('buku.index');
 
-    // Fitur pengelolaan hanya untuk admin
+    // Fitur pengelolaan buku hanya untuk admin
     Route::middleware('can:kelola-buku')->group(function () {
 
         Route::resource('buku', BukuController::class)
             ->except(['index', 'show']);
 
     });
-
-    Route::resource('buku', BukuController::class)
-        ->except('show');
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
